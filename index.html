@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Reading Korea Through Picture Books</title>
+    <style>
+        :root { --primary: #1a73e8; --bg: #f8f9fa; --text: #202124; --accent: #e91e63; --notice: #4285f4; }
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body { font-family: -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 15px; }
+        .container { max-width: 480px; margin: 0 auto; background: white; padding: 20px; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
+        h1 { font-size: 1.25rem; text-align: center; color: var(--primary); margin-bottom: 20px; line-height: 1.4; word-break: keep-all; min-height: 3.6rem; display: flex; align-items: center; justify-content: center; padding: 0 10px; }
+        .lang-selector { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 20px; }
+        .lang-btn { padding: 8px 2px; border: 1px solid #eee; border-radius: 10px; background: white; cursor: pointer; font-size: 0.75rem; font-weight: 600; transition: 0.2s; text-align: center; }
+        .lang-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+        .content-area { border-top: 2px solid #f1f3f4; padding-top: 15px; }
+        .content-box { display: none; animation: fadeIn 0.3s ease-out; }
+        .content-box.active { display: block; }
+        .intro-text { font-size: 0.9rem; color: #5f6368; margin-bottom: 15px; line-height: 1.5; text-align: center; }
+        .info-group { margin-bottom: 15px; }
+        .info-title { font-weight: bold; color: var(--primary); font-size: 0.95rem; margin-bottom: 8px; display: flex; align-items: center; gap: 5px; }
+        .info-item { background: #f8f9fa; padding: 10px 12px; border-radius: 10px; margin-bottom: 6px; font-size: 0.88rem; line-height: 1.4; }
+        .highlight { color: #e91e63; font-weight: bold; }
+        .benefit-box { background: #fff0f3; border: 1px solid #ffcdd2; padding: 12px; border-radius: 12px; margin-top: 15px; }
+        .benefit-box h4 { margin: 0 0 5px 0; color: var(--accent); font-size: 0.9rem; }
+        .benefit-box p { margin: 0; font-size: 0.85rem; color: #444; line-height: 1.4; }
+        
+        .btn-group { margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
+        .apply-btn { display: block; text-align: center; background: #202124; color: white; text-decoration: none; padding: 16px; border-radius: 16px; font-weight: bold; font-size: 1rem; transition: 0.2s; }
+        .apply-btn:active { transform: scale(0.98); opacity: 0.9; }
+        .notice-btn { display: block; text-align: center; background: var(--notice); color: white; text-decoration: none; padding: 14px; border-radius: 16px; font-weight: bold; font-size: 0.95rem; transition: 0.2s; }
+        
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .rtl { direction: rtl; text-align: right; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1 id="dynamic-title">Reading Korea Through Picture Books</h1>
+    
+    <div class="lang-selector">
+        <button class="lang-btn active" onclick="changeLang('en', this, 'Reading Korea Through Picture Books', 'Apply (Tue Class)', 'Apply (Wed Class)', 'View Library Notice')">🇺🇸 EN</button>
+        <button class="lang-btn" onclick="changeLang('zh', this, '通过绘本遇见的韩国故事', '申请 (周二班)', '申请 (周三班)', '查看图书馆公告')">🇨🇳 中</button>
+        <button class="lang-btn" onclick="changeLang('vi', this, 'Gặp gỡ chuyện Hàn qua sách tranh', 'Đăng ký (Lớp thứ 3)', 'Đăng ký (Lớp thứ 4)', 'Xem thông báo thư viện')">🇻🇳 VI</button>
+        <button class="lang-btn" onclick="changeLang('jp', this, '絵本で出会う韓国の物語', '申込 (火曜クラス)', '申込 (水曜クラス)', '図書館のお知らせを見る')">🇯🇵 日</button>
+        <button class="lang-btn" onclick="changeLang('ru', this, 'Корейские истории в картинках', 'Записаться (Вт)', 'Записаться (Ср)', 'Посмотреть объявление')">🇷🇺 RU</button>
+        <button class="lang-btn" onclick="changeLang('hi', this, 'चित्र पुस्तकों के माध्यम से कोरियाई कहानियाँ', 'आवेदन करें (मंगलवार)', 'आवेदन करें (बुधवार)', 'पुस्तकालय सूचना देखें')">🇮🇳 HI</button>
+        <button class="lang-btn" onclick="changeLang('ar', this, 'قصص كورية من خلال كتب الصور', 'تقديم (الثلاثاء)', 'تقديم (الأربعاء)', 'عرض إعلان المكتبة')">🇸🇦 AR</button>
+        <button class="lang-btn" onclick="changeLang('ko', this, '그림책으로 만나는 한국 이야기', '신청하기 (화요반)', '신청하기 (수요반)', '도서관 공지사항 보기')">🇰🇷 한</button>
+    </div>
+
+    <div class="content-area">
+        <div id="en" class="content-box active">
+            <p class="intro-text">Meet Korean culture and emotions through picture books! 🌏✨</p>
+            <div class="info-group">
+                <div class="info-title">▶ Who & Where</div>
+                <div class="info-item">24 Int'l Students (12/class)<br><span class="highlight">※ Students with basic Korean skills</span><br>Bumin Library 8F Study Room</div>
+                <div class="info-title">▶ Date & Time</div>
+                <div class="info-item">Mar 24 ~ May 19 (Once a week)<br>Tue/Wed 15:00 ~ 16:30</div>
+                <div class="info-title">▶ Activities</div>
+                <div class="info-item">Reading & Discussion / Making Scrapbooks<br>Busan History Space Tour Mission (1 Session)</div>
+            </div>
+            <div class="benefit-box">
+                <h4>🎁 Benefits</h4>
+                <p>₩10,000 Starbucks Card (for 6 sessions) & DECO Points</p>
+            </div>
+        </div>
+
+        <div id="zh" class="content-box">
+            <p class="intro-text">通过绘本轻松有趣地了解韩国文化！🌏✨</p>
+            <div class="info-group">
+                <div class="info-title">▶ 对象及地点</div>
+                <div class="info-item">24名留学生 (每班12人)<br><span class="highlight">※ 具备简单韩语能力的留学生</span><br>富民图书馆 8楼 学习室</div>
+                <div class="info-title">▶ 日期及时间</div>
+                <div class="info-item">2026. 3. 24. ~ 5. 19. (每周一次)<br>周二/三 班 15:00 ~ 16:30</div>
+                <div class="info-title">▶ 进行方式</div>
+                <div class="info-item">绘本阅读与讨论 / 制作剪贴簿<br>釜山历史空间探访任务 (1次)</div>
+            </div>
+            <div class="benefit-box">
+                <h4>🎁 参与福利</h4>
+                <p>全勤6次时赠送1万韩元星巴克券 & DECO积分</p>
+            </div>
+        </div>
+
+        <div id="vi" class="content-box">
+            <p class="intro-text">Khám phá văn hóa Hàn Quốc qua sách tranh! 🌏✨</p>
+            <div class="info-group">
+                <div class="info-title">▶ Đối tượng & Địa điểm</div>
+                <div class="info-item">24 sinh viên (12 người/lớp)<br><span class="highlight">※ Sinh viên có thể giao tiếp tiếng Hàn cơ bản</span><br>Thư viện Bumin, Phòng học tầng 8</div>
+                <div class="info-title">▶ Thời gian</div>
+                <div class="info-item">24/3 ~ 19/5 (1 buổi/tuần)<br>Thứ 3/Thứ 4 15:00 ~ 16:30</div>
+                <div class="info-title">▶ Nội dung</div>
+                <div class="info-item">Đọc sách & Thảo luận / Làm Scrapbook<br>Nhiệm vụ khám phá lịch sử Busan (1 buổi)</div>
+            </div>
+            <div class="benefit-box">
+                <h4>🎁 Quyền lợi</h4>
+                <p>Tặng thẻ Starbucks 10.000W (đi đủ 6 buổi) & Điểm DECO</p>
+            </div>
+        </div>
+
+        <div id="jp" class="content-box">
+            <p class="intro-text">絵本を通じて韓国の文化에 즐겁게 다가가보세요! 🌏✨</p>
+            <div class="info-group">
+                <div class="info-title">▶ 対象과 場所</div>
+                <div class="info-item">留学生24名 (各12名)<br><span class="highlight">※ 初級程度の韓国語ができる方</span><br>富民図書館 8階 学習室</div>
+                <div class="info-title">▶ 日時</div>
+                <div class="info-item">2026. 3. 24. ~ 5. 19. (週1回)<br>火/水 15:00 ~ 16:30</div>
+                <div class="info-title">▶ 内容</div>
+                <div class="info-item">絵本の読書と討論 / ス크랩북 製作<br>釜山歴史空間探訪ミッション (1回)</div>
+            </div>
+            <div class="benefit-box">
+                <h4>🎁 特典</h4>
+                <p>6回皆勤でスタバ1万ウォン券贈呈 & DECOポイント</p>
+            </div>
+        </div>
+
+        <div id="ru" class="content-box">
+            <p class="intro-text">Познакомьтесь с корейской культурой через картинки! 🌏✨</p>
+            <div class="info-group">
+                <div class="info-title">▶ Кто и Где</div>
+                <div class="info-item">24 студента (по 12 чел)<br><span class="highlight">※ Студенты с базовым знанием корейского</span><br>Библиотека Бумин, 8 этаж</div>
+                <div class="info-title">▶ Когда</div>
+                <div class="info-item">24.03 ~ 19.05 (Раз в неделю)<br>Вт/Ср 15:00 ~ 16:30</div>
+                <div class="info-title">▶ Программа</div>
+                <div class="info-item">Чтение и обсуждение / Скрапбукинг<br>Миссия: Тур по истории Пусана (1 раз)</div>
+            </div>
+            <div class="benefit-box">
+                <h4>🎁 Бонусы</h4>
+                <p>Карта Starbucks 10,000 вон (за 6 посещений) и DECO баллы</p>
+            </div>
+        </div>
+
+        <div id="hi" class="content-box">
+            <p class="intro-text">चित्र पुस्तकों के माध्यम से कोरियाई संस्कृति से मिलें! 🌏✨</p>
+            <div class="info-group">
+                <div class="info-title">▶ कौन और कहाँ</div>
+                <div class="info-item">24 छात्र (12 प्रति कक्षा)<br><span class="highlight">※ वे छात्र जो बुनियादी कोरियाई बोल सकते हैं</span><br>बु민 लाइब्रेरी, 8वीं मंजिल</div>
+                <div class="info-title">▶ तिथि और समय</div>
+                <div class="info-item">24 मार्च ~ 19 मई (सप्ताह में एक बार)<br>मंगल/बुध 15:00 ~ 16:30</div>
+                <div class="info-title">▶ गतिविधियाँ</div>
+                <div class="info-item">पढ़ना और चर्चा / स्क्रैपबुक बनाना<br>बुसान इतिहास मिशन (1 सत्र)</div>
+            </div>
+            <div class="benefit-box">
+                <h4>🎁 लाभ</h4>
+                <p>6 सत्रों के लिए 10,000 वॉन स्टारबक्स 카드 और DECO अंक</p>
+            </div>
+        </div>
+
+        <div id="ar" class="content-box rtl">
+            <p class="intro-text">تعرف على الثقافة الكورية من خلال الكتب المصورة! 🌏✨</p>
+            <div class="info-group">
+                <div class="info-title">▶ من وأين</div>
+                <div class="info-item">24 طالباً (12 لكل فصل)<br><span class="highlight">※ للطلاب الذين يجيدون الكورية البسيطة</span><br>مكتبة بومين، الطابق 8</div>
+                <div class="info-title">▶ الزمان</div>
+                <div class="info-item">24 مارس ~ 19 مايو (مرة في الأسبوع)<br>الثلاثاء/الأربعاء 15:00 ~ 16:30</div>
+                <div class="info-title">▶ الأنشطة</div>
+                <div class="info-item">القراءة والمناقشة / عمل سجل قصاصات<br>مهمة جولة تاريخية في بوسان (مرة واحدة)</div>
+            </div>
+            <div class="benefit-box">
+                <h4>🎁 المزايا</h4>
+                <p>قسيمة ستاربكس 10,000 وون (لـ 6 حصص) ونقاط DECO</p>
+            </div>
+        </div>
+
+        <div id="ko" class="content-box">
+            <p class="intro-text">그림책을 통해 한국의 문화와 정서를 쉽고 재미있게 만나보세요! 🌏✨</p>
+            <div class="info-group">
+                <div class="info-title">▶ 대상 및 장소</div>
+                <div class="info-item">유학생 24명 (화/수 각 12명)<br><span class="highlight">※ 간단한 한국어가 가능한 학생</span><br>부민도서관 8층 스터디룸</div>
+                <div class="info-title">▶ 기간 및 시간</div>
+                <div class="info-item">2026. 3. 24. ~ 5. 19. (주 1회, 중간고사 제외)<br>화/수 분반 15:00 ~ 16:30</div>
+                <div class="info-title">▶ 진행 방법</div>
+                <div class="info-item">주제별 그림책 읽기 및 토론 / 스크랩북 제작<br>부산 역사 공간 탐방 미션 (1회)</div>
+            </div>
+            <div class="benefit-box">
+                <h4>🎁 참여 혜택</h4>
+                <p>6회 완참 시 스타벅스 1만원권 증정 & DECO 포인트 적립</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="btn-group">
+        <a id="btn-tue" href="https://deco.donga.ac.kr/gate.do?ENC_COPY_URL=V/v1e7RDrkD0GRZ9jOM0s4LeHV9i7rlBK92LWU3D2sRRPACNowenq5C0aQs20BvPu39VP35MDIfLJo88t7jbzV0TO0ePwhFPVc6P0fxixy+83scBcygc7VFnUfCrkx7YigcWUCx+25pxl7JFGphgDw==" class="apply-btn">Apply (Tue Class)</a>
+        <a id="btn-wed" href="https://deco.donga.ac.kr/gate.do?ENC_COPY_URL=V/v1e7RDrkD0GRZ9jOM0s4LeHV9i7rlBK92LWU3D2sRRPACNowenq5C0aQs20BvPu39VP35MDIfLJo88t7jbzV0TO0ePwhFPVc6P0fxixy+83scBcygc7VFnUfCrkx7Y1nwegBZBLfspiAMUgog8vg==" class="apply-btn">Apply (Wed Class)</a>
+        <a id="btn-notice" href="https://library.donga.ac.kr/community/?pid=34973&ks=" target="_blank" class="notice-btn">View Library Notice</a>
+    </div>
+</div>
+
+<script>
+    function changeLang(id, btn, title, applyTue, applyWed, notice) {
+        // 컨텐츠 박스 및 언어 버튼 활성화 전환
+        document.querySelectorAll('.content-box').forEach(box => box.classList.remove('active'));
+        document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        btn.classList.add('active');
+
+        // 상단 제목 변경
+        document.getElementById('dynamic-title').innerText = title;
+        
+        // 하단 버튼 3개 텍스트 변경
+        document.getElementById('btn-tue').innerText = applyTue;
+        document.getElementById('btn-wed').innerText = applyWed;
+        document.getElementById('btn-notice').innerText = notice;
+        
+        // RTL 지원
+        const contentArea = document.querySelector('.content-area');
+        if(id === 'ar') contentArea.classList.add('rtl');
+        else contentArea.classList.remove('rtl');
+    }
+</script>
+
+</body>
+</html>
